@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Roasters &amp; Café — Coffee Shop &amp; Torréfaction Artisanale à Kénitra</title>
+
+  <!-- Chargement de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chargement des polices Google Fonts : Playfair Display (Titres) & Plus Jakarta Sans (Texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icônes Font Awesome pour les pictogrammes (WhatsApp, Café, Panier, etc.) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Configuration personnalisée de Tailwind (Palette Espresso, Caramel Doré, Crème & Sauge) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              950: '#1C0F0A',
+              900: '#2C1810',
+              800: '#4A2C2A',
+              700: '#633D3A',
+            },
+            caramel: {
+              400: '#C49263',
+              500: '#9A6B42',
+              600: '#7D5431',
+            },
+            cream: {
+              50: '#FDFBF7',
+              100: '#FAF7F2',
+              200: '#F2ECE1',
+              300: '#E5DAC8',
+            },
+            whatsapp: {
+              500: '#25D366',
+              600: '#1EBE5D',
+              700: '#128C7E',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(44, 24, 16, 0.08)',
+            'card': '0 14px 35px -8px rgba(44, 24, 16, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Styles complémentaires pour les animations douces et barres de défilement */
+    body {
+      background-color: #FAF7F2;
+      color: #2C1810;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .glass-nav {
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    /* Animation d'apparition des cartes produits */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-animate {
+      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Personnalisation scrollbar du tiroir panier */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C49263;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-caramel-500 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRE DE NAVIGATION STICKY & RESPONSIVE                            -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-cream-300/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo de l'établissement -->
+        <a href="#accueil" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-espresso-900 text-cream-50 flex items-center justify-center shadow-md group-hover:bg-caramel-500 transition-colors">
+            <i class="fa-solid fa-mug-hot text-lg text-caramel-400 group-hover:text-white transition-colors"></i>
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-espresso-900 block leading-none">
+              Atlas Roasters
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-caramel-600 font-semibold">
+              &amp; Café • Kénitra
+            </span>
+          </div>
+        </a>
+
+        <!-- Liens de navigation (Desktop) -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-espresso-800">
+          <a href="#accueil" class="hover:text-caramel-500 transition-colors">Accueil</a>
+          <a href="#carte" class="hover:text-caramel-500 transition-colors">Notre Carte</a>
+          <a href="#ambiance" class="hover:text-caramel-500 transition-colors">À propos &amp; Ambiance</a>
+          <a href="#localisation" class="hover:text-caramel-500 transition-colors">Localisation &amp; Horaires</a>
+        </nav>
+
+        <!-- Actions rapides : Bouton Panier & Menu Mobile -->
+        <div class="flex items-center gap-3">
+          <!-- Bouton Ouverture du Panier -->
+          <button
+            onclick="toggleCart(true)"
+            aria-label="Ouvrir le panier"
+            class="relative inline-flex items-center gap-2.5 bg-espresso-900 hover:bg-espresso-800 text-cream-50 px-4 py-2.5 rounded-full text-sm font-semibold shadow-soft transition-all active:scale-95"
+          >
+            <i class="fa-solid fa-bag-shopping text-caramel-400"></i>
+            <span class="hidden sm:inline">Panier</span>
+            <span
+              id="cart-badge"
+              class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold bg-caramel-500 text-white rounded-full"
+            >
+              0
+            </span>
+          </button>
+
+          <!-- Bouton Hamburger Mobile -->
+          <button
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            aria-label="Menu principal"
+            class="md:hidden w-11 h-11 rounded-full border border-cream-300 bg-white text-espresso-900 flex items-center justify-center hover:bg-cream-200 transition-colors"
+          >
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Déroulant Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-t border-cream-300 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#accueil" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-espresso-900 hover:bg-cream-200">Accueil</a>
+      <a href="#carte" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-espresso-900 hover:bg-cream-200">Notre Carte</a>
+      <a href="#ambiance" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-espresso-900 hover:bg-cream-200">À propos &amp; Ambiance</a>
+      <a href="#localisation" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-espresso-900 hover:bg-cream-200">Localisation &amp; Horaires</a>
+      <div class="pt-2">
+        <a
+          href="#"
+          onclick="openGeneralWhatsApp(event)"
+          class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-bold py-3 rounded-xl shadow-sm"
+        >
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          Commander sur WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. SECTION HERO ÉLÉGANTE                                              -->
+  <!-- ===================================================================== -->
+  <section id="accueil" class="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24">
+    <!-- Décor subtil en arrière-plan -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-caramel-400/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 -left-24 w-80 h-80 bg-espresso-800/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Colonne Texte & Boutons d'Action -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-200 border border-cream-300 text-espresso-800 text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-whatsapp-500 animate-pulse"></span>
+            Ouvert aujourd'hui • 07h30 – 23h00 à Kénitra
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso-900 leading-[1.12]">
+            L'art du café de spécialité, <span class="italic text-caramel-500">torréfié avec passion.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-espresso-700 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Savourez des grains 100% Arabica fraîchement moulus, des créations glacées maison et nos pâtisseries artisanales. Commandez en un clic sur WhatsApp ou installez-vous dans notre espace chaleureux au cœur de Kénitra.
+          </p>
+
+          <!-- Boutons principaux -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a
+              href="#carte"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-espresso-900 hover:bg-espresso-800 text-cream-50 font-semibold px-7 py-4 rounded-2xl shadow-card transition-all hover:-translate-y-0.5"
+            >
+              <i class="fa-solid fa-book-open text-caramel-400"></i>
+              Découvrir la carte
+            </a>
+
+            <button
+              onclick="openGeneralWhatsApp(event)"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-bold px-7 py-4 rounded-2xl shadow-card transition-all hover:-translate-y-0.5"
+            >
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              Commander sur WhatsApp
+            </button>
+          </div>
+
+          <!-- Indicateurs de confiance -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-cream-300 max-w-md mx-auto lg:mx-0">
+            <div>
+              <p class="font-serif text-2xl font-bold text-espresso-900">100%</p>
+              <p class="text-xs text-espresso-700">Arabica sélectionné</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-espresso-900">15 min</p>
+              <p class="text-xs text-espresso-700">Click &amp; Collect rapide</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-espresso-900">4.9 ★</p>
+              <p class="text-xs text-espresso-700">+450 avis clients</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne Image Hero Haute Qualité (Unsplash) -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3]">
+            <img
+              src="./all img/img1.png"
+              alt="Barista préparant un latte art dans notre coffee shop à Kénitra"
+              class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/60 via-transparent to-transparent"></div>
+
+            <!-- Badge flottant sur l'image -->
+            <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg flex items-center gap-3.5 animate-float">
+              <div class="w-12 h-12 rounded-xl bg-cream-200 flex items-center justify-center text-caramel-600 shrink-0">
+                <i class="fa-solid fa-award text-xl"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-caramel-600">Signature du Barista</p>
+                <p class="font-serif font-bold text-espresso-900 text-sm sm:text-base">Spanish Latte Caramélisé — 32 DH</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. NOTRE CARTE / MENU INTERACTIF & COMMANDE WHATSAPP PAR PRODUIT      -->
+  <!-- ===================================================================== -->
+  <section id="carte" class="py-16 sm:py-24 bg-cream-50 border-y border-cream-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- En-tête de la section Menu -->
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-caramel-600">Fraîcheur &amp; Savoir-Faire</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso-900">
+          Notre Carte &amp; Créations
+        </h2>
+        <p class="text-sm sm:text-base text-espresso-700">
+          Personnalisez votre boisson (taille, type de lait), commandez-la directement en un clic sur WhatsApp ou ajoutez plusieurs articles à votre panier.
+        </p>
+      </div>
+
+      <!-- Barre de Filtres par Catégorie + Recherche -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
+        <!-- Boutons Filtres -->
+        <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2">
+          <button data-cat="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-espresso-900 text-white shadow-sm transition-all">
+            Tous les produits
+          </button>
+          <button data-cat="cafes" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-espresso-800 border border-cream-300 hover:border-caramel-500 transition-all">
+            <i class="fa-solid fa-mug-saucer mr-1.5 text-caramel-500"></i>Cafés de Spécialité
+          </button>
+          <button data-cat="froides" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-espresso-800 border border-cream-300 hover:border-caramel-500 transition-all">
+            <i class="fa-solid fa-snowflake mr-1.5 text-caramel-500"></i>Boissons Froides
+          </button>
+          <button data-cat="patisseries" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-espresso-800 border border-cream-300 hover:border-caramel-500 transition-all">
+            <i class="fa-solid fa-cookie-bite mr-1.5 text-caramel-500"></i>Pâtisseries &amp; Viennoiseries
+          </button>
+          <button data-cat="brunch" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-espresso-800 border border-cream-300 hover:border-caramel-500 transition-all">
+            <i class="fa-solid fa-utensils mr-1.5 text-caramel-500"></i>Formules Brunch
+          </button>
+        </div>
+
+        <!-- Champ de recherche rapide -->
+        <div class="relative w-full md:w-64">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-espresso-700/60 text-sm"></i>
+          <input
+            type="text"
+            id="search-input"
+            oninput="renderMenu()"
+            placeholder="Rechercher un café, croissant..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-cream-300 text-sm text-espresso-900 placeholder-espresso-700/50 focus:outline-none focus:border-caramel-500 focus:ring-2 focus:ring-caramel-500/20"
+          />
+        </div>
+      </div>
+
+      <!-- Grille des Produits (Injectée dynamiquement par JavaScript) -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Les cartes produits s'affichent ici -->
+      </div>
+
+      <!-- Message si aucun produit trouvé -->
+      <div id="empty-search" class="hidden text-center py-12">
+        <i class="fa-solid fa-mug-hot text-4xl text-caramel-400 mb-3"></i>
+        <p class="font-serif text-xl font-bold text-espresso-900">Aucun article ne correspond à votre recherche.</p>
+        <button onclick="resetFilters()" class="mt-3 text-sm font-semibold text-caramel-600 underline">
+          Afficher toute la carte
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. SECTION À PROPOS & GALERIE AMBIANCE                                -->
+  <!-- ===================================================================== -->
+  <section id="ambiance" class="py-16 sm:py-24 bg-cream-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Mosaïque Photos Ambiance (Unsplash) -->
+        <div class="lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-6">
+          <div class="space-y-4 sm:space-y-6">
+            <div class="rounded-3xl overflow-hidden shadow-card aspect-[4/5]">
+              <img
+                src="./all img/img footer 1.png"
+                alt="Intérieur chaleureux du Coffee Shop Atlas Roasters"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="rounded-3xl overflow-hidden shadow-card aspect-[4/3]">
+              <img
+                src="./all img/img footer 3.png"
+                alt="Tasse de cappuccino avec latte art"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-4 sm:space-y-6 pt-6 sm:pt-10">
+            <div class="rounded-3xl overflow-hidden shadow-card aspect-[4/3]">
+              <img
+                src="./all img/img footer 2.png"
+                alt="Grains de café fraîchement torréfiés"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="rounded-3xl overflow-hidden shadow-card aspect-[4/5]">
+              <img
+                src="./all img/img footer 4.png"
+                alt="Extraction d'un espresso artisanal"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Texte Histoire & Engagements -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-caramel-600">Notre Philosophie</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 leading-tight">
+            Un refuge chaleureux entre tradition artisanale et modernité.
+          </h2>
+          <p class="text-espresso-700 leading-relaxed">
+            Installé au cœur de Kénitra, <strong>Atlas Roasters &amp; Café</strong> est né d'une envie simple : offrir une véritable expérience autour du café de spécialité. Chaque lot de grains est torréfié avec précision pour révéler des notes subtiles de noisette, de cacao et de caramel.
+          </p>
+          <p class="text-espresso-700 leading-relaxed">
+            Que vous veniez travailler dans un cadre calme avec Wi-Fi fibre haut débit, partager un brunch gourmand ou récupérer votre café à emporter en 5 minutes via WhatsApp, notre équipe vous accueille avec le sourire.
+          </p>
+
+          <!-- Points forts -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="bg-white p-4 rounded-2xl border border-cream-300 shadow-soft">
+              <i class="fa-solid fa-seedling text-caramel-500 text-xl mb-2"></i>
+              <h3 class="font-bold text-espresso-900 text-sm">Torréfaction Fraîche</h3>
+              <p class="text-xs text-espresso-700 mt-1">Grains sélectionnés d'Éthiopie, Colombie et Brésil.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-cream-300 shadow-soft">
+              <i class="fa-solid fa-wifi text-caramel-500 text-xl mb-2"></i>
+              <h3 class="font-bold text-espresso-900 text-sm">Espace Coworking</h3>
+              <p class="text-xs text-espresso-700 mt-1">Prises électriques à chaque table et fibre optique gratuite.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. SECTION LOCALISATION GOOGLE MAPS, HORAIRES & CONTACT               -->
+  <!-- ===================================================================== -->
+  <section id="localisation" class="py-16 sm:py-24 bg-espresso-900 text-cream-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-caramel-400">Nous Rendre Visite</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+          Localisation &amp; Horaires d'Ouverture
+        </h2>
+        <p class="text-sm sm:text-base text-cream-200/80">
+          Retrouvez-nous facilement au centre-ville de Kénitra ou lancez votre itinéraire GPS en un clic.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+        <!-- Carte Google Maps Interactive centrée sur Kénitra -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden shadow-2xl border-2 border-espresso-700 min-h-[360px] sm:min-h-[430px] relative bg-espresso-800">
+          <iframe
+            title="Localisation Atlas Roasters & Café Kénitra sur Google Maps"
+           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13189.661538827466!2d-6.603577217312381!3d34.263458353245696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda759ea1fb57301%3A0x5c19336a75ec4edd!2sLa%20Ville%20Haute%2C%20K%C3%A9nitra%2C%20Maroc!5e0!3m2!1sfr!2sca!4v1797327129556!5m2!1sfr!2sca" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"          class="w-full h-full min-h-[360px] sm:min-h-[430px] border-0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <!-- Informations Pratiques, Horaires & Bouton Itinéraire -->
+        <div class="lg:col-span-5 bg-espresso-800/90 border border-espresso-700 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-6">
+
+            <!-- Adresse -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-caramel-500/20 text-caramel-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-location-dot text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-lg font-bold text-white">Adresse du Coffee Shop</h3>
+                <p class="text-sm text-cream-200/90 mt-1">
+Rue Mohamed Gharnit, Kenitra, Maroc                </p>
+              </div>
+            </div>
+
+            <!-- Horaires -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-caramel-500/20 text-caramel-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-regular fa-clock text-lg"></i>
+              </div>
+              <div class="w-full">
+                <h3 class="font-serif text-lg font-bold text-white">Horaires d'Ouverture</h3>
+                <ul class="text-sm text-cream-200/90 mt-2 space-y-1.5">
+                  <li class="flex justify-between border-b border-espresso-700/70 pb-1">
+                    <span>Lundi – Jeudi</span>
+                    <span class="font-semibold text-caramel-400">07h30 – 23h00</span>
+                  </li>
+                  <li class="flex justify-between border-b border-espresso-700/70 pb-1">
+                    <span>Vendredi</span>
+                    <span class="font-semibold text-caramel-400">08h00 – 12h30 / 14h30 – 00h00</span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>Samedi – Dimanche</span>
+                    <span class="font-semibold text-caramel-400">08h00 – 00h00</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Téléphone & WhatsApp -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-whatsapp-500/20 text-whatsapp-500 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-lg font-bold text-white">Commandes &amp; Réservations</h3>
+                <p class="text-sm text-cream-200/90 mt-1">+212 773213090</p>
+                <p class="text-xs text-cream-200/60 mt-0.5">Réponse immédiate sur WhatsApp pour vos commandes à emporter ou livraisons.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Boutons Google Maps & WhatsApp -->
+          <div class="pt-4 border-t border-espresso-700 flex flex-col sm:flex-row gap-3">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Kenitra+Avenue+Mohammed+V"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-cream-100 hover:bg-white text-espresso-900 font-bold py-3.5 px-4 rounded-xl text-sm transition-colors"
+            >
+              <i class="fa-solid fa-diamond-turn-right text-caramel-600"></i>
+              Itinéraire Maps
+            </a>
+
+            <button
+              onclick="openGeneralWhatsApp(event)"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-bold py-3.5 px-4 rounded-xl text-sm transition-colors"
+            >
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              Écrire sur WhatsApp
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PIED DE PAGE (FOOTER)                                                 -->
+  <!-- ===================================================================== -->
+  <footer class="bg-espresso-950 text-cream-200/70 py-10 border-t border-espresso-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-mug-hot text-caramel-400"></i>
+        <span class="font-serif font-bold text-white">Atlas Roasters &amp; Café</span>
+        <span class="text-xs">— Kénitra, Maroc</span>
+      </div>
+
+      <div class="flex items-center gap-5 text-lg">
+        <a href="#" aria-label="Instagram" class="hover:text-caramel-400 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="TikTok" class="hover:text-caramel-400 transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" onclick="openGeneralWhatsApp(event)" aria-label="WhatsApp" class="hover:text-whatsapp-500 transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+
+      <p class="text-xs text-center sm:text-right">
+        &copy; 2026 Atlas Roasters &amp; Café. Tous droits réservés.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- BOUTON FLOTTANT WHATSAPP (TOUJOURS ACCESSIBLE)                        -->
+  <!-- ===================================================================== -->
+  <button
+    onclick="openGeneralWhatsApp(event)"
+    aria-label="Contacter le Coffee Shop sur WhatsApp"
+    class="fixed bottom-5 right-5 z-40 group flex items-center gap-3 bg-whatsapp-500 hover:bg-whatsapp-600 text-white pl-4 pr-5 py-3.5 rounded-full shadow-2xl transition-all hover:scale-105 active:scale-95"
+  >
+    <span class="relative flex h-3 w-3">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+    </span>
+    <i class="fa-brands fa-whatsapp text-2xl"></i>
+    <span class="font-bold text-sm hidden sm:inline">Commander via WhatsApp</span>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- TIROIR PANIER LATÉRAL (COMMANDE GROUPÉE WHATSAPP)                     -->
+  <!-- ===================================================================== -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-espresso-950/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+  <aside
+    id="cart-drawer"
+    aria-label="Votre panier de commande"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-cream-50 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <!-- En-tête du Panier -->
+    <div class="p-5 bg-espresso-900 text-white flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-bag-shopping text-caramel-400 text-xl"></i>
+        <div>
+          <h3 class="font-serif text-lg font-bold leading-none">Votre Commande</h3>
+          <p class="text-xs text-cream-200/75 mt-1">Envoi direct au comptoir via WhatsApp</p>
+        </div>
+      </div>
+      <button
+        onclick="toggleCart(false)"
+        aria-label="Fermer le panier"
+        class="w-9 h-9 rounded-full bg-espresso-800 hover:bg-espresso-700 text-white flex items-center justify-center transition-colors"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Liste des articles du panier -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Injecté dynamiquement -->
+    </div>
+
+    <!-- Options de service & Validation WhatsApp -->
+    <div id="cart-footer" class="p-5 bg-white border-t border-cream-300 space-y-4">
+
+      <!-- Choix du mode de commande -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-2">
+          Mode de service :
+        </label>
+        <div class="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            onclick="setServiceMode('Sur place')"
+            data-mode="Sur place"
+            class="service-mode-btn py-2 px-2 rounded-xl text-xs font-bold border border-espresso-900 bg-espresso-900 text-white transition-all"
+          >
+            <i class="fa-solid fa-chair block mb-1"></i>Sur place
+          </button>
+          <button
+            type="button"
+            onclick="setServiceMode('À emporter')"
+            data-mode="À emporter"
+            class="service-mode-btn py-2 px-2 rounded-xl text-xs font-bold border border-cream-300 bg-cream-50 text-espresso-800 transition-all"
+          >
+            <i class="fa-solid fa-person-walking block mb-1"></i>À emporter
+          </button>
+          <button
+            type="button"
+            onclick="setServiceMode('Livraison')"
+            data-mode="Livraison"
+            class="service-mode-btn py-2 px-2 rounded-xl text-xs font-bold border border-cream-300 bg-cream-50 text-espresso-800 transition-all"
+          >
+            <i class="fa-solid fa-motorcycle block mb-1"></i>Livraison
+          </button>
+        </div>
+      </div>
+
+      <!-- Champ dynamique (Numéro de table / Nom client / Adresse de livraison) -->
+      <div>
+        <label id="service-detail-label" for="service-detail-input" class="block text-xs font-semibold text-espresso-700 mb-1">
+          Numéro de table ou votre prénom :
+        </label>
+        <input
+          type="text"
+          id="service-detail-input"
+          placeholder="Ex. : Table 04 ou Yassine"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 text-sm text-espresso-900 focus:outline-none focus:border-caramel-500"
+        />
+      </div>
+
+      <!-- Total -->
+      <div class="flex items-center justify-between pt-2 border-t border-cream-200">
+        <span class="text-sm font-semibold text-espresso-700">Total estimé :</span>
+        <span id="cart-total" class="font-serif text-2xl font-bold text-espresso-900">0 DH</span>
+      </div>
+
+      <!-- Bouton Envoyer la commande sur WhatsApp -->
+      <button
+        onclick="sendCartToWhatsApp()"
+        class="w-full inline-flex items-center justify-center gap-2.5 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-bold py-4 px-6 rounded-2xl shadow-lg transition-all active:scale-98"
+      >
+        <i class="fa-brands fa-whatsapp text-xl"></i>
+        Envoyer la commande sur WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFICATION TOAST (FEEDBACK AJOUT PANIER)                            -->
+  <!-- ===================================================================== -->
+  <div
+    id="toast-notification"
+    class="fixed bottom-24 right-5 z-50 bg-espresso-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-caramel-500/40 flex items-center gap-3 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <div class="w-7 h-7 rounded-full bg-caramel-500 flex items-center justify-center text-xs">
+      <i class="fa-solid fa-check"></i>
+    </div>
+    <p id="toast-message" class="text-xs sm:text-sm font-medium">Article ajouté au panier !</p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIQUE JAVASCRIPT (CATALOGUE, OPTIONS, PANIER & LIENS WHATSAPP)      -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Configuration générale du Coffee Shop
+     * Remplacez le numéro WhatsApp par le numéro réel du café (format international sans '+')
+     */
+    const SHOP_CONFIG = {
+      name: "Atlas Roasters & Café",
+      city: "Kénitra",
+      whatsappNumber: "212773213090", // Exemple : 2126XXXXXXXX
+      currency: "DH"
+    };
+
+    /**
+     * Base de données des articles du menu
+     * - customizable: true affiche les sélecteurs Taille (S/M/L) et Type de lait
+     */
+    const MENU_ITEMS = [
+      {
+        id: 1,
+        name: "Espresso Signature Atlas",
+        category: "cafes",
+        categoryLabel: "Café de Spécialité",
+        price: 18,
+        customizable: true,
+        badge: "Best-seller",
+        description: "Extraction double 100% Arabica d'Éthiopie aux notes de chocolat noir et noisette grillée.",
+        image: "./all img/img menu 1.png"
+      },
+      {
+        id: 2,
+        name: "Spanish Latte Caramélisé",
+        category: "cafes",
+        categoryLabel: "Café de Spécialité",
+        price: 32,
+        customizable: true,
+        badge: "Coup de cœur",
+        description: "Double shot d'espresso onctueux marié à du lait velouté et une touche de lait concentré caramélisé.",
+        image: "./all img/img menu 2.png"
+      },
+      {
+        id: 3,
+        name: "Cappuccino Artisanal",
+        category: "cafes",
+        categoryLabel: "Café de Spécialité",
+        price: 26,
+        customizable: true,
+        badge: null,
+        description: "Équilibre parfait entre espresso corsé, lait chaud et micro-mousse aérienne saupoudrée de cacao.",
+        image: "./all img/img menu 3.png"
+      },
+      {
+        id: 4,
+        name: "Iced Caramel Macchiato",
+        category: "froides",
+        categoryLabel: "Boisson Froide",
+        price: 34,
+        customizable: true,
+        badge: "Fraîcheur",
+        description: "Lait frais sur lit de glaçons, vanille de Madagascar, espresso versé et filet de caramel beurre salé.",
+        image: "./all img/img menu 4.png"
+      },
+      {
+        id: 5,
+        name: "Cold Brew Infusion 18h",
+        category: "froides",
+        categoryLabel: "Boisson Froide",
+        price: 30,
+        customizable: true,
+        badge: null,
+        description: "Café infusé à froid pendant 18 heures pour une douceur naturelle, sans amertume et très rafraîchissante.",
+        image: "./all img/img menu 5.png"
+      },
+      {
+        id: 6,
+        name: "Iced Matcha Latte",
+        category: "froides",
+        categoryLabel: "Boisson Froide",
+        price: 36,
+        customizable: true,
+        badge: "Bio",
+        description: "Thé vert Matcha cérémoniel fouetté à la main, servi glacé avec le lait de votre choix.",
+        image: "./all img/img menu 6.png"
+      },
+      {
+        id: 7,
+        name: "Croissant Pur Beurre & Amandes",
+        category: "patisseries",
+        categoryLabel: "Pâtisserie",
+        price: 22,
+        customizable: false,
+        badge: "Fait maison",
+        description: "Feuilletage croustillant doré au four chaque matin, garni d'une crème d'amandes parfumée.",
+        image: "./all img/img menu 7.png"
+      },
+      {
+        id: 8,
+        name: "Cheesecake San Sebastián",
+        category: "patisseries",
+        categoryLabel: "Pâtisserie",
+        price: 38,
+        customizable: false,
+        badge: "Signature",
+        description: "Cheesecake basque ultra-fondant à cœur, servi avec son coulis de chocolat noir ou fruits rouges.",
+        image: "./all img/img menu 8.jpg",
+        imageFit: "contain",
+        imagePosition: "center"
+      },
+      {
+        id: 9,
+        name: "Formule Brunch Atlas Complet",
+        category: "brunch",
+        categoryLabel: "Formule Brunch",
+        price: 69,
+        customizable: false,
+        badge: "Formule Complète",
+        description: "1 Boisson chaude au choix + Jus d'orange pressé + Tartine avocat-œuf poché + Mini-viennoiserie.",
+        image: "./all img/img menu 9.jpg",
+        imageFit: "contain",
+        imagePosition: "center"
+      }
+    ];
+
+    // État de l'application
+    let activeCategory = "all";
+    let cart = [];
+    let serviceMode = "Sur place";
+
+    // Suppléments de prix selon la taille choisie
+    const SIZE_SURCHARGE = {
+      "S": 0,
+      "M": 4,
+      "L": 8
+    };
+
+    // Suppléments selon le type de lait
+    const MILK_SURCHARGE = {
+      "Lait entier": 0,
+      "Lait d'avoine": 5,
+      "Lait d'amande": 5
+    };
+
+    /**
+     * Calcule le prix unitaire dynamique d'un article selon ses options sélectionnées
+     */
+    function getConfiguredPrice(item) {
+      if (!item.customizable) return item.price;
+
+      const sizeEl = document.getElementById(`size-${item.id}`);
+      const milkEl = document.getElementById(`milk-${item.id}`);
+
+      const size = sizeEl ? sizeEl.value : "S";
+      const milk = milkEl ? milkEl.value : "Lait entier";
+
+      return item.price + (SIZE_SURCHARGE[size] || 0) + (MILK_SURCHARGE[milk] || 0);
+    }
+
+    /**
+     * Met à jour l'affichage du prix sur la carte produit lorsque l'utilisateur change la taille ou le lait
+     */
+    function updateCardPrice(itemId) {
+      const item = MENU_ITEMS.find(p => p.id === itemId);
+      if (!item) return;
+
+      const finalPrice = getConfiguredPrice(item);
+      const priceBadge = document.getElementById(`price-display-${itemId}`);
+      if (priceBadge) {
+        priceBadge.textContent = `${finalPrice} ${SHOP_CONFIG.currency}`;
+      }
+    }
+
+    /**
+     * Génère et affiche les cartes produits selon la catégorie et la recherche active
+     */
+    function renderMenu() {
+      const grid = document.getElementById("menu-grid");
+      const emptyState = document.getElementById("empty-search");
+      const searchQuery = document.getElementById("search-input").value.toLowerCase().trim();
+
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchesCat = activeCategory === "all" || item.category === activeCategory;
+        const matchesSearch =
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.description.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(item => {
+        const badgeHtml = item.badge
+          ? `<span class="absolute top-3.5 left-3.5 bg-espresso-900/90 backdrop-blur-xs text-cream-50 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">${item.badge}</span>`
+          : "";
+
+        // Bloc de personnalisation rapide (Taille S/M/L et Lait) pour les boissons
+        const customizationHtml = item.customizable
+          ? `
+            <div class="grid grid-cols-2 gap-2 pt-3 border-t border-cream-200">
+              <div>
+                <label for="size-${item.id}" class="block text-[11px] font-bold text-espresso-700 mb-1">Taille</label>
+                <select
+                  id="size-${item.id}"
+                  onchange="updateCardPrice(${item.id})"
+                  class="w-full text-xs font-semibold bg-cream-100 border border-cream-300 rounded-xl px-2.5 py-2 text-espresso-900 focus:outline-none focus:border-caramel-500"
+                >
+                  <option value="S">S (Standard)</option>
+                  <option value="M">M (+4 DH)</option>
+                  <option value="L">L (+8 DH)</option>
+                </select>
+              </div>
+              <div>
+                <label for="milk-${item.id}" class="block text-[11px] font-bold text-espresso-700 mb-1">Choix du lait</label>
+                <select
+                  id="milk-${item.id}"
+                  onchange="updateCardPrice(${item.id})"
+                  class="w-full text-xs font-semibold bg-cream-100 border border-cream-300 rounded-xl px-2.5 py-2 text-espresso-900 focus:outline-none focus:border-caramel-500"
+                >
+                  <option value="Lait entier">Lait entier</option>
+                  <option value="Lait d'avoine">Avoine (+5 DH)</option>
+                  <option value="Lait d'amande">Amande (+5 DH)</option>
+                </select>
+              </div>
+            </div>
+          `
+          : `
+            <div class="pt-3 border-t border-cream-200 flex items-center gap-2 text-xs text-espresso-700/80">
+              <i class="fa-solid fa-sparkles text-caramel-500"></i>
+              <span>Préparé frais du jour sur place</span>
+            </div>
+          `;
+
+        return `
+          <article class="card-animate bg-white rounded-3xl overflow-hidden border border-cream-300/80 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col justify-between group">
+            <div>
+              <!-- Image du produit -->
+              <div class="relative aspect-[16/11] overflow-hidden bg-cream-200">
+                <img
+                  src="${item.image}"
+                  alt="${item.name}"
+                  loading="lazy"
+                  class="w-full h-full group-hover:scale-105 transition-transform duration-500"
+                  style="object-fit: ${item.imageFit || "cover"}; object-position: ${item.imagePosition || "center"};"
+                />
+                ${badgeHtml}
+                <span
+                  id="price-display-${item.id}"
+                  class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-xs text-espresso-900 font-serif font-bold text-base px-3.5 py-1 rounded-full shadow-md"
+                >
+                  ${item.price} ${SHOP_CONFIG.currency}
+                </span>
+              </div>
+
+              <!-- Contenu texte -->
+              <div class="p-5 space-y-2.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-caramel-600">
+                  ${item.categoryLabel}
+                </span>
+                <h3 class="font-serif text-xl font-bold text-espresso-900 leading-snug">
+                  ${item.name}
+                </h3>
+                <p class="text-xs sm:text-sm text-espresso-700 leading-relaxed line-clamp-2">
+                  ${item.description}
+                </p>
+
+                <!-- Options de personnalisation -->
+                ${customizationHtml}
+              </div>
+            </div>
+
+            <!-- Boutons d'action : Commande directe WhatsApp & Ajout au Panier -->
+            <div class="px-5 pb-5 pt-1 flex flex-col sm:flex-row gap-2.5">
+              <button
+                onclick="orderSingleProductWhatsApp(${item.id})"
+                title="Commander immédiatement cet article sur WhatsApp"
+                class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-bold text-xs sm:text-sm py-3 px-3.5 rounded-xl shadow-xs transition-all active:scale-95"
+              >
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                Commander
+              </button>
+
+              <button
+                onclick="addToCart(${item.id})"
+                title="Ajouter au panier pour une commande groupée"
+                class="inline-flex items-center justify-center gap-2 bg-cream-200 hover:bg-espresso-900 text-espresso-900 hover:text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition-all active:scale-95"
+              >
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Panier</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /**
+     * Gestion des boutons de filtre par catégorie
+     */
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("bg-espresso-900", "text-white", "shadow-sm");
+          b.classList.add("bg-white", "text-espresso-800", "border", "border-cream-300");
+        });
+
+        btn.classList.remove("bg-white", "text-espresso-800", "border", "border-cream-300");
+        btn.classList.add("bg-espresso-900", "text-white", "shadow-sm");
+
+        activeCategory = btn.getAttribute("data-cat");
+        renderMenu();
+      });
+    });
+
+    function resetFilters() {
+      activeCategory = "all";
+      document.getElementById("search-input").value = "";
+      document.querySelector('.filter-btn[data-cat="all"]').click();
+    }
+
+    /**
+     * COMMANDE DIRECTE D'UN SEUL ARTICLE VIA WHATSAPP
+     * Construit un message pré-rempli avec le produit, les options et le prix en DH
+     */
+    function orderSingleProductWhatsApp(itemId) {
+      const item = MENU_ITEMS.find(p => p.id === itemId);
+      if (!item) return;
+
+      const finalPrice = getConfiguredPrice(item);
+      let optionsText = "";
+
+      if (item.customizable) {
+        const size = document.getElementById(`size-${item.id}`).value;
+        const milk = document.getElementById(`milk-${item.id}`).value;
+        optionsText = `\n• Options : Taille ${size} | ${milk}`;
+      }
+
+      const message =
+        `Bonjour *${SHOP_CONFIG.name}* ☕,\n` +
+        `Je souhaite commander l'article suivant :\n\n` +
+        `• *Produit :* ${item.name}${optionsText}\n` +
+        `• *Prix :* ${finalPrice} ${SHOP_CONFIG.currency}\n\n` +
+        `Pouvez-vous me confirmer la préparation ? Merci !`;
+
+      const whatsappUrl = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    }
+
+    /**
+     * Ouverture d'une discussion WhatsApp générale (depuis le Hero, Contact ou Bouton flottant)
+     */
+    function openGeneralWhatsApp(event) {
+      if (event) event.preventDefault();
+      const message =
+        `Bonjour *${SHOP_CONFIG.name}* ☕,\n` +
+        `Je souhaite passer une commande ou obtenir une information. Pouvez-vous m'aider ?`;
+      const whatsappUrl = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    }
+
+    /**
+     * AJOUT D'UN ARTICLE AU PANIER GROUPÉ
+     */
+    function addToCart(itemId) {
+      const item = MENU_ITEMS.find(p => p.id === itemId);
+      if (!item) return;
+
+      const finalPrice = getConfiguredPrice(item);
+      let optionsLabel = "Standard";
+
+      if (item.customizable) {
+        const size = document.getElementById(`size-${item.id}`).value;
+        const milk = document.getElementById(`milk-${item.id}`).value;
+        optionsLabel = `Taille ${size} • ${milk}`;
+      }
+
+      // Clé unique combinant l'ID du produit et ses options
+      const cartKey = `${item.id}-${optionsLabel}`;
+      const existingIndex = cart.findIndex(c => c.key === cartKey);
+
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += 1;
+      } else {
+        cart.push({
+          key: cartKey,
+          id: item.id,
+          name: item.name,
+          options: optionsLabel,
+          unitPrice: finalPrice,
+          image: item.image,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`"${item.name}" ajouté au panier`);
+    }
+
+    /**
+     * Modification de la quantité ou suppression d'un article dans le panier
+     */
+    function changeCartQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    /**
+     * Mise à jour visuelle du panier et du compteur
+     */
+    function updateCartUI() {
+      const badge = document.getElementById("cart-badge");
+      const container = document.getElementById("cart-items-container");
+      const totalEl = document.getElementById("cart-total");
+      const footerEl = document.getElementById("cart-footer");
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = `${totalPrice} ${SHOP_CONFIG.currency}`;
+
+      if (cart.length === 0) {
+        footerEl.classList.add("hidden");
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-full bg-cream-200 text-caramel-500 flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-mug-saucer"></i>
+            </div>
+            <h4 class="font-serif text-lg font-bold text-espresso-900">Votre panier est vide</h4>
+            <p class="text-xs text-espresso-700 mt-1 max-w-xs">
+              Parcourez notre carte et ajoutez vos cafés ou pâtisseries préférés pour envoyer votre commande en un clic.
+            </p>
+            <button
+              onclick="toggleCart(false)"
+              class="mt-5 px-5 py-2.5 rounded-full bg-espresso-900 text-white text-xs font-bold"
+            >
+              Explorer la carte
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footerEl.classList.remove("hidden");
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="bg-white p-3.5 rounded-2xl border border-cream-300 flex items-center gap-3.5 shadow-2xs">
+          <img
+            src="${item.image}"
+            alt="${item.name}"
+            class="w-16 h-16 rounded-xl shrink-0 bg-cream-200"
+            style="${item.image.includes("img menu 8.jpg") || item.image.includes("img menu 9.jpg") ? "object-fit: contain; object-position: center;" : "object-fit: cover; object-position: center;"}"
+          />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-bold text-sm text-espresso-900 truncate">${item.name}</h4>
+            <p class="text-[11px] text-espresso-700 truncate">${item.options}</p>
+            <p class="font-serif font-bold text-sm text-caramel-600 mt-1">
+              ${item.unitPrice * item.qty} ${SHOP_CONFIG.currency}
+            </p>
+          </div>
+          <div class="flex items-center gap-2 bg-cream-100 rounded-xl p-1 border border-cream-300">
+            <button
+              onclick="changeCartQty(${idx}, -1)"
+              aria-label="Diminuer la quantité"
+              class="w-7 h-7 rounded-lg bg-white text-espresso-900 hover:bg-cream-200 font-bold text-xs flex items-center justify-center"
+            >
+              -
+            </button>
+            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+            <button
+              onclick="changeCartQty(${idx}, 1)"
+              aria-label="Augmenter la quantité"
+              class="w-7 h-7 rounded-lg bg-espresso-900 text-white hover:bg-espresso-800 font-bold text-xs flex items-center justify-center"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /**
+     * Sélection du mode de service dans le panier (Sur place / À emporter / Livraison)
+     */
+    function setServiceMode(mode) {
+      serviceMode = mode;
+
+      document.querySelectorAll(".service-mode-btn").forEach(btn => {
+        if (btn.getAttribute("data-mode") === mode) {
+          btn.classList.remove("border-cream-300", "bg-cream-50", "text-espresso-800");
+          btn.classList.add("border-espresso-900", "bg-espresso-900", "text-white");
+        } else {
+          btn.classList.remove("border-espresso-900", "bg-espresso-900", "text-white");
+          btn.classList.add("border-cream-300", "bg-cream-50", "text-espresso-800");
+        }
+      });
+
+      const labelEl = document.getElementById("service-detail-label");
+      const inputEl = document.getElementById("service-detail-input");
+
+      if (mode === "Sur place") {
+        labelEl.textContent = "Numéro de table ou votre prénom :";
+        inputEl.placeholder = "Ex. : Table 04 ou Yassine";
+      } else if (mode === "À emporter") {
+        labelEl.textContent = "Votre prénom et heure de retrait souhaitée :";
+        inputEl.placeholder = "Ex. : Salma — dans 15 min";
+      } else {
+        labelEl.textContent = "Adresse de livraison à Kénitra :";
+        inputEl.placeholder = "Ex. : Quartier Bir Rami, Rue 12, N°8";
+      }
+    }
+
+    /**
+     * ENVOI DE TOUT LE PANIER SUR WHATSAPP
+     */
+    function sendCartToWhatsApp() {
+      if (cart.length === 0) return;
+
+      const detailInput = document.getElementById("service-detail-input").value.trim();
+      const totalPrice = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+
+      const itemsLines = cart.map(item =>
+        `• *${item.qty}x ${item.name}* (${item.options}) — ${item.unitPrice * item.qty} ${SHOP_CONFIG.currency}`
+      ).join("\n");
+
+      const detailLine = detailInput ? `\n• *Précision :* ${detailInput}` : "";
+
+      const message =
+        `Bonjour *${SHOP_CONFIG.name}* ☕,\n` +
+        `Voici ma commande :\n\n` +
+        `${itemsLines}\n\n` +
+        `• *Mode :* ${serviceMode}${detailLine}\n` +
+        `• *TOTAL : ${totalPrice} ${SHOP_CONFIG.currency}*\n\n` +
+        `Merci de me confirmer la réception !`;
+
+      const whatsappUrl = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    }
+
+    /**
+     * Ouverture / Fermeture du tiroir panier latéral
+     */
+    function toggleCart(open) {
+      const overlay = document.getElementById("cart-overlay");
+      const drawer = document.getElementById("cart-drawer");
+
+      if (open) {
+        overlay.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        overlay.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    /**
+     * Ouverture / Fermeture du menu mobile
+     */
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileMenu.classList.toggle("hidden");
+    }
+
+    /**
+     * Affiche une notification visuelle douce (Toast)
+     */
+    let toastTimer;
+    function showToast(text) {
+      const toast = document.getElementById("toast-notification");
+      const msg = document.getElementById("toast-message");
+      msg.textContent = text;
+
+      toast.classList.remove("translate-y-10", "opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-10", "opacity-0");
+      }, 2500);
+    }
+
+    // Initialisation au chargement de la page
+    window.addEventListener("DOMContentLoaded", () => {
+      renderMenu();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>

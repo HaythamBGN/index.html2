@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeLearn - Fiche HTML</title>
+    <style>
+        :root {
+            --navy: #14213d;
+            --blue: #2563eb;
+            --blue-soft: #dbeafe;
+            --cream: #f7f8fc;
+            --white: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --line: #cbd5e1;
+            --orange: #f59e0b;
+            --code: #111827;
+            --shadow: 0 12px 35px rgba(20, 33, 61, 0.09);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background: var(--cream);
+        }
+
+        .topbar {
+            height: 72px;
+            background: var(--white);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--navy);
+            font-size: 20px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: var(--blue);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+        }
+
+        main {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 38px 24px 64px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 24px;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+            color: var(--navy);
+            font-size: clamp(34px, 5vw, 54px);
+            line-height: 1.05;
+        }
+
+        .hero p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .tip {
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            background: #fffbeb;
+            padding: 18px;
+            color: #78350f;
+            line-height: 1.6;
+        }
+
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .lesson {
+            background: white;
+            border: 2px solid var(--line);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .lesson-top {
+            padding: 20px 22px;
+            background: var(--navy);
+            color: white;
+        }
+
+        .lesson-top h2 { margin: 0 0 6px; }
+        .lesson-top p { margin: 0; color: #cbd5e1; }
+
+        .lesson-content { padding: 20px 22px 22px; }
+
+        .tag-list {
+            display: grid;
+            gap: 9px;
+            margin: 0;
+        }
+
+        .tag-row {
+            display: grid;
+            grid-template-columns: minmax(150px, .7fr) 1fr;
+            gap: 12px;
+            align-items: start;
+            border-bottom: 1px solid #edf0f4;
+            padding-bottom: 9px;
+        }
+
+        .tag-row:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .tag {
+            color: #dc2626;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 14px;
+            font-weight: 800;
+            word-break: break-word;
+        }
+
+        .tag-description {
+            color: var(--text);
+            line-height: 1.45;
+        }
+
+        .practice {
+            margin-top: 24px;
+            padding: 24px;
+            background: var(--white);
+            border: 2px solid var(--line);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .practice h2 {
+            margin: 0 0 6px;
+            color: var(--navy);
+        }
+
+        .practice p {
+            margin: 0 0 14px;
+            color: var(--muted);
+        }
+
+        .practice textarea {
+            width: 100%;
+            min-height: 260px;
+            resize: vertical;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            background: var(--code);
+            color: #e5e7eb;
+            padding: 18px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .practice textarea:focus {
+            outline: 3px solid var(--blue-soft);
+            border-color: var(--blue);
+        }
+
+        .practice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .preview-panel {
+            min-height: 260px;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            background: white;
+            overflow: hidden;
+        }
+
+        .preview-panel iframe {
+            width: 100%;
+            min-height: 260px;
+            border: 0;
+            background: white;
+        }
+
+        .preview-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        @media (max-width: 850px) {
+            .hero { grid-template-columns: 1fr; }
+            .lesson-grid { grid-template-columns: 1fr; }
+            .practice-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 560px) {
+            .topbar { height: 64px; }
+            main { padding: 24px 14px 48px; }
+            .tag-row { grid-template-columns: 1fr; gap: 4px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="Your code accueil">
+            <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+            Your code
+        </a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div>
+                <h1>Les principales balises HTML</h1>
+                <p>Une fiche de revision pour comprendre les balises utilisees dans les premiers sites web.</p>
+            </div>
+            <aside class="tip">
+                <strong>Conseil pour commencer</strong><br>
+                Apprends d'abord html, head, body, h1, p, a, img, div, ul, li, form, input, button, header, main et footer.
+            </aside>
+        </section>
+
+        <section class="lesson-grid">
+            <article class="lesson">
+                <div class="lesson-top">
+                    <h2>1. Structure de base</h2>
+                    <p>La structure generale d'une page HTML.</p>
+                </div>
+                <div class="lesson-content">
+                    <div class="tag-list">
+                        <div class="tag-row"><code class="tag">&lt;!DOCTYPE html&gt;</code><span class="tag-description">Declare HTML5.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;html&gt;</code><span class="tag-description">Definit la racine du document.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;head&gt;</code><span class="tag-description">Contient les informations de la page.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;title&gt;</code><span class="tag-description">Affiche le titre dans l'onglet.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;body&gt;</code><span class="tag-description">Contient le contenu visible.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;meta&gt;</code><span class="tag-description">Fournit des metadonnees.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;link&gt;</code><span class="tag-description">Lie un fichier CSS.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;style&gt;</code><span class="tag-description">Permet d'ajouter du CSS.</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="lesson">
+                <div class="lesson-top">
+                    <h2>2. Texte</h2>
+                    <p>Les elements pour organiser et mettre en forme le texte.</p>
+                </div>
+                <div class="lesson-content">
+                    <div class="tag-list">
+                        <div class="tag-row"><code class="tag">&lt;h1&gt; a &lt;h6&gt;</code><span class="tag-description">Creent des titres de differents niveaux.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;p&gt;</code><span class="tag-description">Cree un paragraphe.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;br&gt;</code><span class="tag-description">Force un retour a la ligne.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;hr&gt;</code><span class="tag-description">Affiche une ligne horizontale.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;strong&gt;</code><span class="tag-description">Marque un texte important en gras.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;b&gt;</code><span class="tag-description">Affiche le texte en gras.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;em&gt;</code><span class="tag-description">Accentue un texte.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;i&gt;</code><span class="tag-description">Affiche le texte en italique.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;u&gt;</code><span class="tag-description">Souligne le texte.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;mark&gt;</code><span class="tag-description">Surligne le texte.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;small&gt;</code><span class="tag-description">Affiche un petit texte.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;del&gt;</code><span class="tag-description">Indique du texte supprime.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;ins&gt;</code><span class="tag-description">Indique du texte ajoute.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;sub&gt;</code><span class="tag-description">Affiche un indice.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;sup&gt;</code><span class="tag-description">Affiche un exposant.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;span&gt;</code><span class="tag-description">Conteneur pour du texte en ligne.</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="lesson">
+                <div class="lesson-top">
+                    <h2>3. Liens et images</h2>
+                    <p>Pour naviguer et afficher des ressources visuelles.</p>
+                </div>
+                <div class="lesson-content">
+                    <div class="tag-list">
+                        <div class="tag-row"><code class="tag">&lt;a&gt;</code><span class="tag-description">Cree un lien.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;img&gt;</code><span class="tag-description">Affiche une image.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;figure&gt;</code><span class="tag-description">Contient une image ou une illustration.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;figcaption&gt;</code><span class="tag-description">Ajoute une legende a une figure.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;picture&gt;</code><span class="tag-description">Propose des images adaptatives.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;source&gt;</code><span class="tag-description">Definit une source multimedia.</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="lesson">
+                <div class="lesson-top">
+                    <h2>4. Listes</h2>
+                    <p>Pour presenter des elements ordonnes ou definitions.</p>
+                </div>
+                <div class="lesson-content">
+                    <div class="tag-list">
+                        <div class="tag-row"><code class="tag">&lt;ul&gt;</code><span class="tag-description">Liste non ordonnee.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;ol&gt;</code><span class="tag-description">Liste numerotee.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;li&gt;</code><span class="tag-description">Element d'une liste.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;dl&gt;</code><span class="tag-description">Liste de definitions.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;dt&gt;</code><span class="tag-description">Terme de la definition.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;dd&gt;</code><span class="tag-description">Definition du terme.</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="lesson">
+                <div class="lesson-top">
+                    <h2>5. Tableaux</h2>
+                    <p>Pour organiser des donnees en lignes et colonnes.</p>
+                </div>
+                <div class="lesson-content">
+                    <div class="tag-list">
+                        <div class="tag-row"><code class="tag">&lt;table&gt;</code><span class="tag-description">Cree un tableau.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;tr&gt;</code><span class="tag-description">Cree une ligne.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;th&gt;</code><span class="tag-description">Cree une cellule d'en-tete.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;td&gt;</code><span class="tag-description">Cree une cellule de donnees.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;thead&gt;</code><span class="tag-description">Contient l'en-tete du tableau.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;tbody&gt;</code><span class="tag-description">Contient le corps du tableau.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;tfoot&gt;</code><span class="tag-description">Contient le pied du tableau.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;caption&gt;</code><span class="tag-description">Donne un titre au tableau.</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="lesson">
+                <div class="lesson-top">
+                    <h2>6. Formulaires</h2>
+                    <p>Pour collecter les informations d'un utilisateur.</p>
+                </div>
+                <div class="lesson-content">
+                    <div class="tag-list">
+                        <div class="tag-row"><code class="tag">&lt;form&gt;</code><span class="tag-description">Cree un formulaire.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;label&gt;</code><span class="tag-description">Etiquette un champ.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;input&gt;</code><span class="tag-description">Cree un champ de saisie.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;textarea&gt;</code><span class="tag-description">Cree une zone de texte.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;button&gt;</code><span class="tag-description">Cree un bouton.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;select&gt;</code><span class="tag-description">Cree une liste deroulante.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;option&gt;</code><span class="tag-description">Definit une option de liste.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;optgroup&gt;</code><span class="tag-description">Groupe plusieurs options.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;fieldset&gt;</code><span class="tag-description">Groupe plusieurs champs.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;legend&gt;</code><span class="tag-description">Titre un groupe de champs.</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="lesson">
+                <div class="lesson-top">
+                    <h2>7. Structure semantique</h2>
+                    <p>Pour donner un sens clair aux zones de la page.</p>
+                </div>
+                <div class="lesson-content">
+                    <div class="tag-list">
+                        <div class="tag-row"><code class="tag">&lt;header&gt;</code><span class="tag-description">Definit l'en-tete.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;nav&gt;</code><span class="tag-description">Contient un menu de navigation.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;main&gt;</code><span class="tag-description">Contient le contenu principal.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;section&gt;</code><span class="tag-description">Definit une section de contenu.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;article&gt;</code><span class="tag-description">Definit un contenu independant.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;aside&gt;</code><span class="tag-description">Contient du contenu secondaire.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;footer&gt;</code><span class="tag-description">Definit le pied de page.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;div&gt;</code><span class="tag-description">Conteneur en bloc sans sens particulier.</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="lesson">
+                <div class="lesson-top">
+                    <h2>8. Audio, video et graphiques</h2>
+                    <p>Pour integrer des medias et des zones graphiques.</p>
+                </div>
+                <div class="lesson-content">
+                    <div class="tag-list">
+                        <div class="tag-row"><code class="tag">&lt;audio&gt;</code><span class="tag-description">Ajoute un fichier audio.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;video&gt;</code><span class="tag-description">Ajoute une video.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;source&gt;</code><span class="tag-description">Definit une source de media.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;track&gt;</code><span class="tag-description">Ajoute des sous-titres.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;iframe&gt;</code><span class="tag-description">Integre une autre page.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;canvas&gt;</code><span class="tag-description">Zone de dessin graphique.</span></div>
+                        <div class="tag-row"><code class="tag">&lt;svg&gt;</code><span class="tag-description">Affiche un graphique vectoriel.</span></div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="practice" aria-labelledby="practice-title">
+            <h2 id="practice-title">Zone d'exercice HTML</h2>
+            <p>Essaie les balises et ajoute ton propre texte dans cette zone.</p>
+            <div class="practice-grid">
+                <div>
+                    <span class="preview-label">Votre code</span>
+                    <textarea id="htmlPractice" aria-label="Zone pour pratiquer le code HTML" spellcheck="false">&lt;h1&gt;Mon premier titre&lt;/h1&gt;
+&lt;p&gt;Je suis en train d'apprendre le HTML.&lt;/p&gt;
+
+&lt;ul&gt;
+    &lt;li&gt;Premiere etape&lt;/li&gt;
+    &lt;li&gt;Deuxieme etape&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;a href="#"&gt;Mon premier lien&lt;/a&gt;</textarea>
+                </div>
+                <div>
+                    <span class="preview-label">Apercu en direct</span>
+                    <div class="preview-panel">
+                        <iframe id="htmlPreview" title="Apercu du code HTML" sandbox=""></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const htmlPractice = document.getElementById("htmlPractice");
+        const htmlPreview = document.getElementById("htmlPreview");
+
+        function updatePreview() {
+            htmlPreview.srcdoc = htmlPractice.value;
+        }
+
+        htmlPractice.addEventListener("input", updatePreview);
+        updatePreview();
+    </script>
+</body>
+</html>
